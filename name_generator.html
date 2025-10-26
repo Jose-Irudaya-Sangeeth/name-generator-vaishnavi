@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Name Generator - by Vaishnavi</title>
+    <style>
+        body {
+            text-align: center;
+            margin: 0;
+            background: linear-gradient(135deg,rgb(23, 59, 149),lightpink,orange,lavender);
+            background-size: 400% 400%;
+            font-family: "Comic Sans MS",cursive,sans-serif;
+            animation: bgMove 6s ease infinite;
+            padding: 20px;
+            height: 100vh;
+            overflow: hidden; /* needed for sparkle effect */
+        }
+
+        @keyframes bgMove {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        h1{
+            color: white;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        input{
+            padding: 12px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: none;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 0 10px black;
+        }
+
+        footer{
+            margin-top: 50px;
+            font-size: 18px;
+            color: white;
+            text-shadow: 1px 1px 3px black
+        }
+
+        #output{
+            font-size: 50px;
+            font-weight: bold;
+            margin-top: 2opx;
+            animation: rainbow 2s linear infinite, glow 1.5s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes rainbow{
+            0% {color: red;}
+            16% {color: orange;}
+            33% {color: yellow;}
+            50% {color: green;}
+            66% {color: blue;}
+            83% {color: indigo;}
+            100% {color: violet;}
+        }
+
+        @keyframes glow{
+            from { text-shadow: 0 0 10px white, 0 0 20px #ff6ec4;}
+            to { text-shadow: 0 0 20px white, 0 0 30px #6ec3ff;}
+        }
+        
+        .sparkle{
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 1s ease-out forwards;
+            opacity: 0;
+            pointer-events: none;     
+        }
+
+        @keyframes floatUp{
+            0% {opacity: 1; transform: translateY(0) scale(1);}
+            100% {opacity: 0; transform: translateY(-50px) scale(0.5);}
+        }
+    </style>
+</head>
+<body>
+    <h1>Vaishnavis Name Generator ✨</h1>
+    <p>Type your name and see the magic 🪄</p>
+    <input id="nameInput" type="text" placeholder="Enter your name here" > <br><br>
+
+    <div id="output"></div>
+
+    <footer>✨ Created by Vaishnavi ✨</footer>
+
+    <script>
+        const nameInput = document.getElementById("nameInput");
+        const output = document.getElementById("output");
+
+        // to get the input from textbox and display the output
+        nameInput.addEventListener("input",() => {
+            output.textContent = nameInput.value ? nameInput.value : "";
+        })
+
+        // Sparkle effect
+        setInterval(() => {
+           if (!output.textContent) return; // Only show sparkles when name is in output
+           const sparkle = document.createElement("div");
+           sparkle.classList.add("sparkle");
+           sparkle.textContent = "🦋";
+
+           const x = output.offsetLeft + Math.random() * output.offsetWidth;
+           const y = output.offsetTop + output.offsetHeight / 2;
+
+           sparkle.style.left = x + "px";
+           sparkle.style.top = y + "px";
+
+           document.body.appendChild(sparkle);
+           setTimeout(() => sparkle.remove(),1000);
+        }, 600);
+    </script>
+</body>
+</html>
